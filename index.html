@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classino | کلاس آنلاین</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e31;--panel2:#1a2941;--line:#263752;--txt:#eef4ff;--muted:#a9b8cf;--blue:#4e8cff;--green:#23c78a;--red:#f16b75}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d32);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#0b1220cc}
+.brand{font-size:23px;font-weight:bold}.brand span{color:#75a7ff}.tag{font-size:12px;color:var(--muted);margin-right:10px}
+main{max-width:1100px;margin:35px auto;padding:0 18px}.hero{text-align:center;margin:25px 0}.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 12px}.hero p{color:var(--muted);line-height:2;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 14px 40px #0002}
+.card h2{margin:0 0 10px;font-size:20px}.card p{color:var(--muted);font-size:14px;line-height:1.9}
+input,select{width:100%;padding:14px 15px;border-radius:11px;border:1px solid var(--line);background:#0d1728;color:white;font:inherit;margin:8px 0;outline:none}
+button{border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:bold;cursor:pointer;background:var(--blue);color:white;margin-top:8px}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#a83d4b}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}.tabs .active{background:var(--blue)}
+.features{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}.pill{border:1px solid var(--line);background:#15243a;padding:9px 13px;border-radius:30px;color:#c9d8ee;font-size:13px}
+#app,#room{display:none}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.status{font-size:12px;color:var(--muted)}.notice{background:#302817;border:1px solid #6b542b;color:#f5dba5;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.9;margin-top:18px}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:16px}.stage{background:#080e18;border:1px solid var(--line);border-radius:16px;min-height:390px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.stage video{width:100%;height:100%;max-height:520px;object-fit:contain;position:absolute;inset:0}.empty{text-align:center;color:var(--muted);padding:25px}.empty .cam{font-size:48px}
+.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:390px}
+.people{color:var(--muted);font-size:13px;padding:12px 0;border-bottom:1px solid var(--line)}
+.messages{flex:1;min-height:120px;max-height:220px;overflow:auto;padding:10px 0}.msg{font-size:13px;line-height:1.8;margin:8px 0;overflow-wrap:anywhere}.msg b{color:#8db6ff}
+.chatrow{display:flex;gap:6px}.chatrow input{margin:0;min-width:0}.chatrow button{margin:0;padding:10px}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:16px}.controls button{margin:0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stage{min-height:280px}.sidebar{min-height:280px}header{padding:0 18px}}
+</style></head>
+<body>
+<header><div class="brand">Class<span>ino</span> <small class="tag">کلاس آنلاین</small></div><div class="status" id="headerStatus">سامانه کلاس آنلاین</div></header>
+<main>
+<section id="auth">
+ <div class="hero"><h1>به کلاسینو خوش آمدی</h1><p>برای ورود به فضای کلاس آنلاین، وارد حساب خودت شو یا حساب جدید بساز.</p></div>
+ <div class="card" style="max-width:520px;margin:auto">
+  <div class="tabs"><button id="loginTab" class="active" onclick="showAuth('login')">ورود</button><button id="registerTab" class="secondary" onclick="showAuth('register')">ثبت‌نام</button></div>
+  <div id="loginForm">
+   <h2>ورود به حساب</h2><input id="loginUser" autocomplete="username" placeholder="نام کاربری">
+   <input id="loginPass" type="password" autocomplete="current-password" placeholder="رمز عبور">
+   <button style="width:100%" onclick="login()">ورود به کلاسینو</button>
+  </div>
+  <div id="registerForm" style="display:none">
+   <h2>ساخت حساب کاربری</h2>
+   <input id="fullName" autocomplete="name" placeholder="نام و نام خانوادگی">
+   <input id="newUser" autocomplete="username" placeholder="نام کاربری (انگلیسی، بدون فاصله)">
+   <select id="role"><option value="دانش‌آموز">نقش: دانش‌آموز</option><option value="استاد">نقش: استاد</option></select>
+   <input id="newPass" type="password" autocomplete="new-password" placeholder="رمز عبور (حداقل ۶ نویسه)">
+   <input id="repeatPass" type="password" autocomplete="new-password" placeholder="تکرار رمز عبور">
+   <button style="width:100%" onclick="register()">ساخت حساب</button>
+  </div>
+  <div id="authMsg" class="status" style="margin-top:12px;line-height:1.9"></div>
+ </div>
+ <div class="notice" style="max-width:520px;margin:16px auto">توجه: این نسخه آزمایشی است. حساب‌ها فقط در همین مرورگر و همین دستگاه ذخیره می‌شوند؛ ورود امن و همگام‌سازی حساب‌ها بین دستگاه‌ها به سرور و پایگاه داده نیاز دارد. رمز عبور به‌صورت متن ساده ذخیره نمی‌شود.</div>
+</section>
+<section id="app">
+ <div class="topline"><div><b id="welcome"></b><div class="status" id="profile"></div></div><button class="secondary" onclick="logout()">خروج از حساب</button></div>
+ <div class="hero"><h1>کلاس آنلاین، ساده و در دسترس</h1><p>اتاق بساز، با لینک دعوت کن و جلسه‌ات را مدیریت کن.</p><div class="features"><span class="pill">🎥 دوربین</span><span class="pill">🎙️ میکروفون</span><span class="pill">💬 گفت‌وگو</span><span class="pill">🖥️ اشتراک صفحه</span><span class="pill">👥 شرکت‌کنندگان</span></div></div>
+ <div class="grid">
+  <div class="card"><h2>ساخت کلاس جدید</h2><p>یک نام برای کلاس انتخاب کن و وارد اتاق شو.</p><input id="newName" placeholder="نام کلاس (مثلاً علوم هشتم)"><button onclick="createRoom()">ساخت کلاس</button></div>
+  <div class="card"><h2>پیوستن به کلاس</h2><p>کد اتاقی را که دریافت کرده‌ای وارد کن.</p><input id="roomCode" placeholder="کد کلاس"><button class="secondary" onclick="joinRoom()">ورود به کلاس</button></div>
+ </div>
+ <div class="notice">این نسخه پیش‌نمایش است: اتاق‌ها و پیام‌ها هنوز بین دستگاه‌های مختلف همگام نمی‌شوند. تماس زنده چندنفره، ضبط ابری، مدیریت واقعی کاربران و لینک دعوت عمومی به سرور و سرویس ارتباطی نیاز دارند.</div>
+</section>
+<section id="room">
+ <div class="topline"><div><b id="roomTitle">کلاس</b><div class="status" id="roomMeta"></div></div><button class="secondary" onclick="copyInvite()">کپی لینک دعوت</button></div>
+ <div class="layout"><div><div class="stage" id="stage"><div class="empty"><div class="cam">🎓</div><b>به کلاس خوش آمدی</b><p>برای فعال کردن پیش‌نمایش دوربین، دکمه دوربین را بزن.</p></div></div>
+ <div class="controls"><button id="micBtn" class="secondary" onclick="toggleMic()">🎙️ میکروفون</button><button id="camBtn" class="secondary" onclick="toggleCam()">📷 دوربین</button><button class="secondary" onclick="shareScreen()">🖥️ اشتراک صفحه</button><button class="danger" onclick="leaveRoom()">خروج از کلاس</button></div></div>
+ <aside class="sidebar"><b>شرکت‌کنندگان</b><div class="people" id="people"></div>
+ <div id="teacherPanel" style="display:none;border-top:1px solid var(--line);padding:12px 0">
+  <b>پنل دسترسی استاد</b>
+  <div class="status" style="margin:8px 0">کنترل‌های نمونه برای مدیریت کلاس</div>
+  <button class="secondary" style="width:100%" onclick="toggleStudentPermission('mic')">🎙️ تغییر اجازه میکروفون دانش‌آموزان</button>
+  <button class="secondary" style="width:100%" onclick="toggleStudentPermission('cam')">📷 تغییر اجازه دوربین دانش‌آموزان</button>
+  <button class="secondary" style="width:100%" onclick="toggleStudentPermission('screen')">🖥️ تغییر اجازه اشتراک صفحه</button>
+  <button class="secondary" style="width:100%" onclick="toggleStudentPermission('chat')">💬 باز/بستن گفت‌وگوی دانش‌آموزان</button>
+  <div class="status" id="permissionStatus" style="line-height:1.9;margin-top:8px"></div>
+ </div>
+ <div id="studentPanel" style="display:none;border-top:1px solid var(--line);padding:12px 0">
+  <b>درخواست دسترسی</b>
+  <button class="secondary" style="width:100%" onclick="requestPermission('اجازه صحبت')">✋ درخواست اجازه صحبت</button>
+  <button class="secondary" style="width:100%" onclick="requestPermission('اجازه دوربین')">📷 درخواست اجازه دوربین</button>
+  <button class="secondary" style="width:100%" onclick="requestPermission('اجازه اشتراک صفحه')">🖥️ درخواست اشتراک صفحه</button>
+  <div class="status" id="requestStatus" style="line-height:1.9;margin-top:8px"></div>
+ </div>
+ <b>گفت‌وگوی کلاس</b><div class="messages" id="messages"><div class="msg">سامانه: به کلاس خوش آمدید.</div></div><div class="chatrow"><input id="chatInput" placeholder="پیام بنویس..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">ارسال</button></div></aside></div>
+</section></main>
+<script>
+let current=null, roomId='', roomName='کلاس', stream=null, micOn=false, camOn=false, screenStream=null;\nlet permissions={mic:true,cam:true,screen:false,chat:true};
+const accountsKey='classino_accounts_v1', sessionKey='classino_session_v1';
+function accounts(){try{return JSON.parse(localStorage.getItem(accountsKey)||'{}')}catch(e){return {}}}
+async function hashPassword(p){const data=new TextEncoder().encode(p);const digest=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showMsg(t,ok=false){let e=document.getElementById('authMsg');e.textContent=t;e.style.color=ok?'#23c78a':'#f1a4a8'}
+function showAuth(which){let login=which==='login';document.getElementById('loginForm').style.display=login?'block':'none';document.getElementById('registerForm').style.display=login?'none':'block';document.getElementById('loginTab').className=login?'active':'secondary';document.getElementById('registerTab').className=login?'secondary':'active';showMsg('')}
+async function register(){
+ const name=document.getElementById('fullName').value.trim(), user=document.getElementById('newUser').value.trim().toLowerCase(), role=document.getElementById('role').value, pass=document.getElementById('newPass').value, repeat=document.getElementById('repeatPass').value;
+ if(!name||!user||!pass){showMsg('نام، نام کاربری و رمز عبور را وارد کن.');return}
+ if(!/^[a-z0-9_]{3,20}$/.test(user)){showMsg('نام کاربری باید ۳ تا ۲۰ حرف انگلیسی، عدد یا زیرخط باشد.');return}
+ if(pass.length<6){showMsg('رمز عبور باید حداقل ۶ نویسه باشد.');return}
+ if(pass!==repeat){showMsg('تکرار رمز عبور مطابقت ندارد.');return}
+ if(!crypto?.subtle){showMsg('برای ثبت‌نام امن، صفحه را از طریق HTTPS (پس از انتشار در GitHub Pages) باز کن.');return}
+ let a=accounts();if(a[user]){showMsg('این نام کاربری قبلاً ثبت شده است.');return}
+ a[user]={name,role,passwordHash:await hashPassword(pass)};localStorage.setItem(accountsKey,JSON.stringify(a));sessionStorage.setItem(sessionKey,user);current={user,...a[user]};openApp();showMsg('حساب ساخته شد.',true)
+}
+async function login(){
+ const user=document.getElementById('loginUser').value.trim().toLowerCase(), pass=document.getElementById('loginPass').value;
+ let a=accounts();if(!a[user]){showMsg('حسابی با این نام کاربری پیدا نشد. ابتدا ثبت‌نام کن.');return}
+ if(!crypto?.subtle){showMsg('برای ورود، صفحه را از طریق HTTPS باز کن.');return}
+ if(await hashPassword(pass)!==a[user].passwordHash){showMsg('نام کاربری یا رمز عبور اشتباه است.');return}
+ sessionStorage.setItem(sessionKey,user);current={user,...a[user]};openApp()
+}
+function openApp(){document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';document.getElementById('room').style.display='none';document.getElementById('welcome').textContent='سلام '+current.name+' عزیز 👋';document.getElementById('profile').textContent='نام کاربری: '+current.user+' · نقش: '+current.role;document.getElementById('headerStatus').textContent='حساب کاربری فعال'}
+function logout(){leaveMedia();sessionStorage.removeItem(sessionKey);current=null;document.getElementById('app').style.display='none';document.getElementById('room').style.display='none';document.getElementById('auth').style.display='block';document.getElementById('headerStatus').textContent='سامانه کلاس آنلاین'}
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function enter(title,id){roomName=title||'کلاس';roomId=id||code();document.getElementById('app').style.display='none';document.getElementById('room').style.display='block';document.getElementById('roomTitle').textContent=roomName;document.getElementById('roomMeta').textContent='کد کلاس: '+roomId+' · '+current.name+' ('+current.role+')';document.getElementById('people').textContent='👤 '+current.name+' · '+current.role;document.getElementById('teacherPanel').style.display=current.role==='استاد'?'block':'none';document.getElementById('studentPanel').style.display=current.role==='دانش‌آموز'?'block':'none';refreshPermissions();history.replaceState({},'',location.pathname+'#'+roomId)}
+function createRoom(){let n=document.getElementById('newName').value.trim();if(!n){alert('نام کلاس را وارد کن.');return}enter(n,code())}
+function joinRoom(){let id=document.getElementById('roomCode').value.trim().toUpperCase();if(!id){alert('کد کلاس را وارد کن.');return}enter('کلاس '+id,id)}
+async function toggleCam(){if(camOn){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;camOn=false;document.getElementById('stage').innerHTML='<div class="empty"><div class="cam">🎓</div><b>دوربین خاموش است</b></div>';document.getElementById('camBtn').textContent='📷 دوربین';return}try{stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});let v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.muted=true;v.srcObject=stream;let s=document.getElementById('stage');s.innerHTML='';s.appendChild(v);camOn=true;document.getElementById('camBtn').textContent='⏹ خاموش کردن دوربین'}catch(e){alert('دسترسی دوربین ممکن نشد. اجازه دوربین را در مرورگر فعال کن. برای بعضی مرورگرها اتصال امن لازم است.')}}
+async function toggleMic(){if(!micOn){try{let a=await navigator.mediaDevices.getUserMedia({audio:true});a.getAudioTracks().forEach(t=>t.stop());micOn=true;document.getElementById('micBtn').textContent='🔇 میکروفون روشن';alert('اجازه میکروفون دریافت شد؛ صدای زنده هنوز به دیگر شرکت‌کنندگان ارسال نمی‌شود.')}catch(e){alert('دسترسی میکروفون داده نشد.')}}else{micOn=false;document.getElementById('micBtn').textContent='🎙️ میکروفون'}}
+async function shareScreen(){try{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true});let v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.srcObject=screenStream;let s=document.getElementById('stage');s.innerHTML='';s.appendChild(v);screenStream.getVideoTracks()[0].onended=()=>{s.innerHTML='<div class="empty"><div class="cam">🎓</div><b>اشتراک صفحه پایان یافت</b></div>'}}catch(e){alert('اشتراک‌گذاری صفحه لغو شد یا پشتیبانی نمی‌شود.')}}
+function sendMsg(){let i=document.getElementById('chatInput'),t=i.value.trim();if(!t)return;if(!permissions.chat&&current.role==='دانش‌آموز'){alert('گفت‌وگو توسط استاد بسته شده است.');return;}let d=document.createElement('div');d.className='msg';let b=document.createElement('b');b.textContent=current.name+': ';d.appendChild(b);d.appendChild(document.createTextNode(t));document.getElementById('messages').appendChild(d);i.value='';document.getElementById('messages').scrollTop=99999}
+function copyInvite(){let url=location.href.split('#')[0]+'#'+roomId;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>alert('لینک صفحه کپی شد؛ برای ورود دیگران به کلاس واقعی، سرور مشترک لازم است.')).catch(()=>alert(url))}else alert(url)}
+function refreshPermissions(){let labels={mic:'میکروفون',cam:'دوربین',screen:'اشتراک صفحه',chat:'گفت‌وگو'};let e=document.getElementById('permissionStatus');if(e)e.textContent=Object.keys(labels).map(k=>labels[k]+': '+(permissions[k]?'مجاز':'غیرفعال')).join(' · ');let input=document.getElementById('chatInput');if(input)input.disabled=current?.role==='دانش‌آموز'&&!permissions.chat;}
+function toggleStudentPermission(key){if(current?.role!=='استاد')return;permissions[key]=!permissions[key];refreshPermissions();alert('وضعیت دسترسی تغییر کرد. این تغییر در همین پیش‌نمایش محلی اعمال می‌شود.');}
+function requestPermission(label){let e=document.getElementById('requestStatus');if(e)e.textContent='درخواست «'+label+'» ثبت نمایشی شد؛ در نسخه متصل به سرور برای استاد ارسال می‌شود.';let box=document.getElementById('messages');let d=document.createElement('div');d.className='msg';d.textContent='درخواست دانش‌آموز: '+label;box.appendChild(d);}
+function leaveMedia(){if(stream)stream.getTracks().forEach(t=>t.stop());if(screenStream)screenStream.getTracks().forEach(t=>t.stop());stream=null;screenStream=null;camOn=false;micOn=false}
+function leaveRoom(){leaveMedia();history.replaceState({},'',location.pathname);document.getElementById('room').style.display='none';document.getElementById('app').style.display='block'}
+(function init(){let u=sessionStorage.getItem(sessionKey),a=accounts();if(u&&a[u]){current={user:u,...a[u]};openApp()}})();
+</script></body></html>
